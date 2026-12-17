@@ -22,32 +22,28 @@ Claude Code 스킬입니다. `CLAUDE.md`, `SKILL.md`, 시스템 프롬프트 같
 
 ## 설치
 
-`SKILL.md`가 들어 있는 폴더를 스킬 폴더에 두면 됩니다.
+Claude Code 플러그인으로 설치합니다. Claude Code 안에서 아래 두 줄을 차례로 입력하세요.
 
-**모든 프로젝트에서 쓰기 (전역)**
-
-```bash
-git clone https://github.com/Hira7388/spec-audit ~/.claude/skills/spec-audit
+```text
+/plugin marketplace add Hira7388/spec-audit
+/plugin install spec-audit@spec-audit
 ```
 
-Windows PowerShell:
+- 첫 줄은 이 GitHub repo(`계정/repo`)를 마켓플레이스로 등록합니다.
+- 둘째 줄은 `플러그인이름@마켓플레이스이름`입니다. 이 repo는 둘 다 `spec-audit`입니다.
 
-```powershell
-git clone https://github.com/Hira7388/spec-audit "$env:USERPROFILE\.claude\skills\spec-audit"
+Claude Code 2.1.275 이상이면 한 줄로도 설치됩니다.
+
+```text
+/plugin install spec-audit --marketplace Hira7388/spec-audit
 ```
 
-**한 프로젝트에서만 쓰기**
-
-```bash
-git clone https://github.com/Hira7388/spec-audit .claude/skills/spec-audit
-```
-
-설치한 뒤 새 Claude Code 세션을 열고 `/spec-audit`을 입력해 보세요.
+설치한 뒤 새 세션에서 `/spec-audit:spec-audit`을 입력해 보세요. 플러그인 스킬은 `플러그인이름:스킬이름` 형태로 나옵니다.
 
 **업데이트**
 
-```bash
-git -C ~/.claude/skills/spec-audit pull
+```text
+/plugin marketplace update spec-audit
 ```
 
 ## 사용법
@@ -55,7 +51,7 @@ git -C ~/.claude/skills/spec-audit pull
 슬래시 명령으로 직접 부르거나, 아래 같은 말로 요청하면 쓰입니다.
 
 ```text
-/spec-audit
+/spec-audit:spec-audit
 ```
 
 트리거 문구 예: "명세 점검", "프롬프트 리뷰", "CLAUDE.md 다이어트", "이 규칙 훅으로 옮길까".
@@ -65,7 +61,7 @@ git -C ~/.claude/skills/spec-audit pull
 **1. 범위를 정해서 점검**
 
 ```text
-/spec-audit 전역 CLAUDE.md와 프로젝트 CLAUDE.md를 같이 봐줘
+/spec-audit:spec-audit 전역 CLAUDE.md와 프로젝트 CLAUDE.md를 같이 봐줘
 ```
 
 범위(전역 `~/.claude/`, 프로젝트 `./CLAUDE.md`와 `./.claude/`, 로컬 `CLAUDE.local.md`와 `settings.local.json`)를 말하지 않으면 어디부터 볼지 한 번 묻습니다.
@@ -112,7 +108,12 @@ CLAUDE.md 다이어트 좀 해줘. 요즘 AI가 .env 내용을 자꾸 출력해.
 
 ```text
 spec-audit/
-├── SKILL.md   # 스킬 본문 (점검 질문, 범위 규칙, 리포트 형식)
+├── .claude-plugin/
+│   ├── marketplace.json   # 마켓플레이스 등록 정보
+│   └── plugin.json        # 플러그인 정보
+├── skills/
+│   └── spec-audit/
+│       └── SKILL.md       # 스킬 본문 (점검 질문, 범위 규칙, 리포트 형식)
 ├── README.md
 └── LICENSE
 ```

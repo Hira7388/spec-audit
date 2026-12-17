@@ -1,0 +1,9 @@
+{
+  "name": "spec-audit",
+  "description": "CLAUDE.md, SKILL.md 같은 명세가 과한지 부족한지 점검하고 훅/permissions로 옮길 규칙을 추천하는 스킬",
+  "version": "1.0.0",
+  "author": {
+    "name": "Hira7388"
+  },
+  "license": "MIT"
+}

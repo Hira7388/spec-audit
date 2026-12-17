@@ -1,0 +1,13 @@
+{
+  "name": "spec-audit",
+  "owner": {
+    "name": "Hira7388"
+  },
+  "plugins": [
+    {
+      "name": "spec-audit",
+      "source": "./",
+      "description": "CLAUDE.md, SKILL.md 같은 명세가 과한지 부족한지 점검하고 훅/permissions로 옮길 규칙을 추천하는 스킬"
+    }
+  ]
+}
